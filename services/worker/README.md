@@ -1,0 +1,79 @@
+# cuankit API (Cloudflare Worker)
+
+REST API tipis di atas logika `cuankit`. Jalan di Cloudflare Workers — **free tier 100.000
+request/hari**, cukup untuk tahap awal. Tanpa database.
+
+## Endpoint
+
+| Method | Path | Contoh |
+|---|---|---|
+| GET | `/v1/nik` | `/v1/nik?count=5&province=32&gender=f&seed=1` |
+| GET | `/v1/phone` | `/v1/phone?count=5&seed=1` |
+| GET | `/v1/nama` | `/v1/nama?count=5&seed=1` |
+| GET | `/v1/validate` | `/v1/validate?kind=nik&value=3212341708950001` |
+| POST | `/v1/validate` | `{"kind":"nik","value":"3212341708950001"}` |
+| GET | `/provinces` | daftar kode provinsi |
+| GET | `/health` | cek hidup |
+
+`count` maksimal 100 per permintaan. `seed` bikin hasil deterministik. `gender`: `m`/`l` atau
+`f`/`p`. Bila `CUANKIT_KEYS` diisi, wajib header `x-api-key`.
+
+Contoh:
+
+```bash
+curl "https://cuankit.anakterubuk.tech/v1/nik?count=2&province=32&gender=f&seed=1"
+```
+
+```json
+{
+  "ok": true,
+  "kind": "nik",
+  "count": 2,
+  "data": ["3253075105562669", "3223077107934513"],
+  "meta": { "seed": "1", "max_count": 100 }
+}
+```
+
+## Tes lokal
+
+```bash
+cd services/worker
+npm test          # node --test, tanpa wrangler
+```
+
+## Deploy (sekali saja, dari akun Cloudflare kamu)
+
+```bash
+cd services/worker
+npx wrangler login          # buka browser, izinkan akun Cloudflare
+npx wrangler deploy         # upload Worker + ikat custom domain
+```
+
+`wrangler.toml` sudah mengikat `cuankit.anakterubuk.tech` sebagai custom domain (zone
+`anakterubuk.tech` sudah di Cloudflare — dicek lewat NS `meiling/pedro.ns.cloudflare.com`).
+Cloudflare otomatis membuat DNS record + sertifikat HTTPS-nya. Kalau belum mau pakai domain
+kustom, hapus blok `routes` dan pakai URL `cuankit-api.<subdomain-akun>.workers.dev`.
+
+## Mengunci dengan API key
+
+```bash
+npx wrangler secret put CUANKIT_KEYS   # isi: key1,key2
+```
+
+Setelah itu request tanpa `x-api-key` yang benar dapat `401`. `/` dan `/health` tetap terbuka.
+
+## Belum ada (jangan dikira sudah)
+
+- Rate limit per key / kuota gratis-harian (butuh KV atau Durable Objects kalau mau serius)
+- Pembayaran / billing
+- Versi Python Worker (sekarang logikanya diporting ke JS, harus dijaga sinkron dengan
+  `src/cuankit/*.py`; kalau aturan di Python berubah, ubah di sini juga dan jalankan tes)
+
+## Biaya
+
+| Item | Biaya |
+|---|---|
+| Workers free tier | $0 — 100.000 req/hari |
+| Workers paid (bila lewat) | mulai $5/bulan |
+| Custom domain di zone sendiri | $0 |
+| Domain `anakterubuk.tech` | sudah kamu miliki |
