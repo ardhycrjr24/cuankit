@@ -3,21 +3,50 @@
 Generator & validator data Indonesia yang valid secara **struktur** — NIK, nomor HP, nama.
 Jalan offline, nol dependensi, output siap tempel ke JSON / CSV / SQL.
 
+## Apa ini?
+
+Tool kecil buat bikin **data uji palsu yang formatnya benar**, khusus Indonesia. Satu perintah
+langsung keluar data siap pakai — nggak perlu isi manual atau ngasal.
+
 ```bash
 cuankit nik 3
-cuankit nik 3 --province 32 --female --format json
+cuankit nik 2 --province 32 --female --format json
 cuankit phone 2 --format sql --table users --column phone
-cuankit validate nik 3212341708950001
+cuankit validate nik 1960834902867365
 ```
 
-Contoh output:
+Contoh output asli:
 
 ```text
-$ cuankit nik 3
-3212341708950001
-3378015603920004
-5102992811770002
+$ cuankit nik 3 --seed 1
+1960834902867365
+7155774404006387
+1175130908943749
+
+$ cuankit validate nik 1960834902867365
+VALID
+  provinsi: Kepulauan Bangka Belitung | lahir: 09-02-86 | P
 ```
+
+## Masalah yang diselesaikan
+
+Setiap developer yang bikin aplikasi (data pelanggan, kasir, pendaftaran) butuh data uji
+untuk testing atau demo. Kalau diisi sendiri, datanya sering ngawur: NIK 16 digit dengan
+kode provinsi yang tidak ada, atau tanggal lahir 31 Februari — jadi validasi di kode susah
+diuji. Library faker internasional juga ikut format Amerika, nomor teleponnya tidak diawali
+`08`.
+
+cuankit menutup celah itu:
+
+- **NIK** patuh aturan asli: 2 digit pertama kode provinsi (32 = Jawa Barat), tanggal lahir
+  di tengah (+40 kalau perempuan), 4 digit terakhir nomor urut.
+- **Bisa membaca NIK**: `cuankit validate nik <nilai>` mengembalikan VALID/TIDAK VALID
+  beserta alasannya, dan `parse()` membongkar provinsi, tanggal lahir, serta jenis kelamin.
+- **Nomor HP** memakai prefix seluler yang lazim (0811–0899) dan panjang 10–13 digit.
+- **Siap tempel**: output `lines`, `json`, `csv`, atau `sql` (`--seed` untuk hasil yang
+  selalu sama).
+
+Bukan pengganti pengecekan Dukcapil: ini validasi **struktur**, bukan status terdaftar.
 
 ## Kenapa bukan faker biasa?
 
