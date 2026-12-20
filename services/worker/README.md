@@ -21,7 +21,7 @@ request/hari**, cukup untuk tahap awal. Tanpa database.
 Contoh:
 
 ```bash
-curl "https://cuankit.anakterubuk.tech/v1/nik?count=2&province=32&gender=f&seed=1"
+curl "https://cuankit.anakterubuk.web.id/v1/nik?count=2&province=32&gender=f&seed=1"
 ```
 
 ```json
@@ -49,10 +49,12 @@ npx wrangler login          # buka browser, izinkan akun Cloudflare
 npx wrangler deploy         # upload Worker + ikat custom domain
 ```
 
-`wrangler.toml` sudah mengikat `cuankit.anakterubuk.tech` sebagai custom domain (zone
-`anakterubuk.tech` sudah di Cloudflare — dicek lewat NS `meiling/pedro.ns.cloudflare.com`).
+`wrangler.toml` sudah mengikat `cuankit.anakterubuk.web.id` sebagai custom domain (zone
+`anakterubuk.web.id` ada di Cloudflare — NS `langston/joselyn.ns.cloudflare.com`). Syaratnya:
+zone itu harus berada di **akun Cloudflare yang sama** dengan Worker-nya; kalau beda akun,
+pindahkan dulu NS-nya atau pakai URL `cuankit-api.<subdomain-akun>.workers.dev`.
 Cloudflare otomatis membuat DNS record + sertifikat HTTPS-nya. Kalau belum mau pakai domain
-kustom, hapus blok `routes` dan pakai URL `cuankit-api.<subdomain-akun>.workers.dev`.
+kustom, hapus blok `routes`.
 
 ## Mengunci dengan API key
 
@@ -76,4 +78,4 @@ Setelah itu request tanpa `x-api-key` yang benar dapat `401`. `/` dan `/health` 
 | Workers free tier | $0 — 100.000 req/hari |
 | Workers paid (bila lewat) | mulai $5/bulan |
 | Custom domain di zone sendiri | $0 |
-| Domain `anakterubuk.tech` | sudah kamu miliki |
+| Domain `anakterubuk.web.id` | sudah kamu miliki (perpanjang tiap tahun) |

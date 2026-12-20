@@ -3,10 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-01-01"
 workers_dev = true
 
-# Domain kustom: butuh zone anakterubuk.tech ada di akun Cloudflare yang sama.
+# Domain kustom: butuh zone anakterubuk.web.id ada di akun Cloudflare yang sama.
 # Hapus blok routes ini dulu bila mau deploy pakai *.workers.dev saja.
 routes = [
-  { pattern = "cuankit.anakterubuk.tech", custom_domain = true }
+  { pattern = "cuankit.anakterubuk.web.id", custom_domain = true }
 ]
 
 # (Opsional) aktifkan API key: uncomment lalu isi lewat `wrangler secret put CUANKIT_KEYS`
