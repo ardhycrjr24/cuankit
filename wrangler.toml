@@ -1,0 +1,7 @@
+# Cloudflare Pages untuk landing page (folder docs/).
+# Deploy: npx wrangler pages deploy docs --project-name=cuankit-docs --branch=main
+# Custom domain: docs.cuankit.anakterubuk.web.id (zone anakterubuk.web.id)
+# Worker API punya wrangler.toml sendiri di services/worker/.
+name = "cuankit-docs"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "docs"

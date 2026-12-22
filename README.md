@@ -5,6 +5,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="#install-development"><img src="https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue.svg" alt="Python 3.9 | 3.11 | 3.13"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-policy-green.svg" alt="Security Policy"></a>
+  <a href="https://docs.cuankit.anakterubuk.web.id"><img src="https://img.shields.io/badge/docs-docs.cuankit.anakterubuk.web.id-0f766e.svg" alt="Docs"></a>
 </p>
 
 <p align="center">
