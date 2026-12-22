@@ -6,6 +6,8 @@
 Generator & validator data Indonesia yang valid secara **struktur** — NIK, nomor HP, nama.
 Jalan offline, nol dependensi, output siap tempel ke JSON / CSV / SQL.
 
+![demo cuankit](docs/demo.gif)
+
 ## Apa ini?
 
 Tool kecil buat bikin **data uji palsu yang formatnya benar**, khusus Indonesia. Satu perintah
