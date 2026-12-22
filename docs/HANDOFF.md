@@ -5,7 +5,8 @@ riwayat chat. Isinya: kondisi sekarang, keputusan yang sudah diambil, langkah be
 hal-hal yang berguna untuk jangka panjang (distribusi, monetisasi, kualitas, legal).
 
 Terakhir diperbarui: v0.1.0 - repo publik **https://github.com/ardhycrjr24/cuankit**
-(CI hijau, 8 issue, Discussions aktif, 0 star). Worker **belum** di-deploy.
+(CI hijau, 8 issue, Discussions aktif, 0 star). Worker **SUDAH live** di
+https://cuankit.anakterubuk.web.id (health 200, smoke lulus 2026-12-22).
 Kepemilikan: `ardhycrjr24` (akun utama, owner) + `ardhyxtvalor24` (collaborator admin, akun login `gh`).
 
 ---
@@ -15,7 +16,7 @@ Kepemilikan: `ardhycrjr24` (akun utama, owner) + `ardhyxtvalor24` (collaborator 
 CLI + library Python untuk membuat dan memvalidasi **data uji Indonesia** yang valid secara
 struktur: NIK, nomor HP, nama. Offline, nol dependensi, lisensi MIT.
 Ada juga API Cloudflare Worker (`services/worker/`) sebagai rencana layanan berbayar -
-**belum di-deploy, belum ada yang membayar**.
+**sudah live di Cloudflare (2026-12-22), belum ada yang membayar**.
 
 Cara pakai tercepat:
 
@@ -92,9 +93,12 @@ bash -n scripts/publish.sh                               # cek sintaks
    `gh api -X PATCH repos/... -F has_discussions=true` (sudah ada di `publish.sh`).
    Catatan CI: PR dari kontributor pertama (mis. PR #9 dari `dantebo3010`) butuh klik
    **Approve and run workflows** oleh owner di tab Actions/PR - status `action_required`.
-2. ⬜ **Deploy API** - belum. `cd services/worker && npx wrangler login && npx wrangler deploy && ./scripts/smoke.sh`.
-   Selesai bila: `https://cuankit.anakterubuk.web.id/health` → `{"ok": true}` dan smoke lulus.
-   Butuh login Cloudflare pemilik (bisa lewat `wrangler login` device/browser, atau `CLOUDFLARE_API_TOKEN`).
+2. ✅ **Deploy API** - live sejak 2026-12-22 lewat workflow `Deploy Worker` (secret
+   `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` sudah diisi pemilik, run `faa9025` sukses).
+   Verifikasi: `https://cuankit.anakterubuk.web.id/health` -> `{"ok": true}`; `services/worker/scripts/smoke.sh`
+   lulus semua (determinisme seed, validate, count=101 -> 400, ngawur -> 404).
+   Catatan: Worker sekarang melayani HEAD seperti GET (sebelumnya HEAD -> 404) - perubahan ada di
+   commit lokal yang belum di-push.
 3. ✅ CI hijau (workflow `CI`: test 3.9 di ubuntu-22.04, 3.11/3.13 di ubuntu-latest, + job `worker`
    node --test). Jangan kembalikan 3.9 ke ubuntu-latest - di sana Python 3.9 tidak tersedia.
 
@@ -176,7 +180,8 @@ sebelum ada bukti orang membutuhkannya.
 - "Tervalidasi Dukcapil" - hanya struktural.
 - "NPWP valid" - belum diimplementasikan.
 - "Kode provinsi 93-96 resmi" - belum diverifikasi.
-- "API sudah live" - belum di-deploy (cek `/health` dulu).
+- "API sudah live" - SUDAH live sejak 2026-12-22 (cek `/health`; jangan klaim fitur yang belum ada,
+  mis. rate limit/billing memang belum ada).
 
 ## 8. Memindahkan proyek ke Hermes / VPS lain
 

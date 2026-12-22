@@ -74,20 +74,22 @@ export async function handle(request, env = {}) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
 
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-  if (path === "/" && request.method === "GET") return text(HOME);
+  // HEAD diperlakukan seperti GET (body dibuang oleh runtime); cek kesehatan memakai HEAD
+  const method = request.method === "HEAD" ? "GET" : request.method;
+  if (path === "/" && method === "GET") return text(HOME);
   if (path === "/health") return json({ ok: true, service: "cuankit-api" });
 
-  if (request.method === "GET" && !authorized(request, env)) {
+  if (method === "GET" && !authorized(request, env)) {
     return fail("API key tidak valid. Kirim header x-api-key.", 401);
   }
 
   try {
-    if (path === "/provinces" && request.method === "GET") {
+    if (path === "/provinces" && method === "GET") {
       return json({ ok: true, data: PROVINCE_CODES });
     }
 
     const gen = path.match(/^\/v1\/(nik|phone|nama)$/);
-    if (gen && request.method === "GET") {
+    if (gen && method === "GET") {
       const kind = gen[1];
       const count = parseCount(url);
       const seed = url.searchParams.get("seed") ?? undefined;
@@ -98,7 +100,7 @@ export async function handle(request, env = {}) {
 
     if (path === "/v1/validate") {
       let kind, value;
-      if (request.method === "GET") {
+      if (method === "GET") {
         kind = url.searchParams.get("kind");
         value = url.searchParams.get("value") ?? "";
       } else if (request.method === "POST") {

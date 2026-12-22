@@ -109,6 +109,14 @@ test("API key aktif bila CUANKIT_KEYS diisi", async () => {
   assert.equal((await call("/health", {}, env)).status, 200);
 });
 
+test("HEAD diperlakukan seperti GET", async () => {
+  const r = await call("/v1/nik?count=1&seed=1", { method: "HEAD" });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("content-type").includes("json"), true);
+  const h = await call("/health", { method: "HEAD" });
+  assert.equal(h.status, 200);
+});
+
 test("CORS preflight & 404", async () => {
   const o = await call("/v1/nik", { method: "OPTIONS" });
   assert.equal(o.status, 204);
