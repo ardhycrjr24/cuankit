@@ -40,10 +40,12 @@ komunitas di ruang publik.
 
 ## Pelaporan
 
-Laporkan perilaku yang mengganggu kepada pengelola lewat
-[pengelola repo](https://github.com/ardhycrjr24) (atau fitur **Report** GitHub untuk konten
-di issue/PR/Discussions). Semua laporan ditinjau dan ditindaklanjuti secepatnya; privasi
-pelapor dijaga.
+Laporkan perilaku yang mengganggu kepada pengelola melalui:
+- GitHub issue pribadi (DM pengelola [ardhycrjr24](https://github.com/ardhycrjr24))
+- Fitur **Report** GitHub di issue, PR, atau Discussions
+- Email pengelola (ada di profil GitHub)
+
+Semua laporan ditinjau dan ditindaklanjuti cepat. Privasi pelapor dijaga.
 
 Pedoman dampak (Community Impact Guidelines) mengikuti Contributor Covenant v2.1:
 peneguran → peringatan → larangan sementara → larangan permanen.
