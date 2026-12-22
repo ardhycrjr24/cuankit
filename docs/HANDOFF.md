@@ -4,7 +4,8 @@ Dokumen ini ditulis supaya Hermes / kontributor lain bisa mengambil alih proyek 
 riwayat chat. Isinya: kondisi sekarang, keputusan yang sudah diambil, langkah berikutnya, dan
 hal-hal yang berguna untuk jangka panjang (distribusi, monetisasi, kualitas, legal).
 
-Terakhir diperbarui: v0.1.0, branch `main`, **belum di-push ke GitHub**.
+Terakhir diperbarui: v0.1.0 — repo publik **https://github.com/ardhyxtvalor24/cuankit**
+(CI hijau, 8 issue, Discussions aktif, 0 star). Worker **belum** di-deploy.
 
 ---
 
@@ -76,16 +77,22 @@ bash -n scripts/publish.sh                               # cek sintaks
 - `pip install -e .` + entry point `cuankit` jalan di venv bersih; `cuankit --version` → 0.1.0.
 - Clone dari `cuankit.bundle` di folder terpisah → tes tetap lulus.
 - `bash -n scripts/publish.sh` OK; panggilan `gh` belum pernah dijalankan.
-- Belum ada remote; tidak ada token GitHub/Cloudflare tersimpan di container; `gh` v2.108 ada di `/opt/data/bin/gh`.
+- Remote GitHub aktif (`origin` → ardhyxtvalor24/cuankit); `gh` v2.108 di `/opt/data/bin/gh`,
+  login tersimpan di `/opt/data/.config/gh/hosts.yml` (token expiring; `gh auth logout` untuk mencabut).
+  Tidak ada token/secret Cloudflare di container.
 
 ## 5. Langkah berikutnya (urut prioritas)
 
-### P0 — publikasi (hari itu juga, ±15 menit, butuh login pemilik)
-1. `gh auth login` (di komputer pemilik atau SSH ke VPS ini) → `./scripts/publish.sh`.
-   Selesai bila: repo public `cuankit` ada, semua commit masuk, label `good first issue`, 8 issue, Discussions aktif.
-2. Deploy API: `cd services/worker && npx wrangler login && npx wrangler deploy && ./scripts/smoke.sh`.
+### P0 — publikasi — **SELESAI sebagian** (2026-12-22)
+1. ✅ Repo publik: https://github.com/ardhyxtvalor24/cuankit — akun `ardhyxtvalor24`, `gh` login
+   tersimpan di `/opt/data/.config/gh` (token expiring). Label, 8 issue (#1–#8), Discussions aktif.
+   Catatan: `gh repo edit --enable-discussions` tidak ada di semua versi → pakai
+   `gh api -X PATCH repos/... -F has_discussions=true` (sudah ada di `publish.sh`).
+2. ⬜ **Deploy API** — belum. `cd services/worker && npx wrangler login && npx wrangler deploy && ./scripts/smoke.sh`.
    Selesai bila: `https://cuankit.anakterubuk.web.id/health` → `{"ok": true}` dan smoke lulus.
-3. Pastikan CI hijau di tab Actions commit pertama. Kalau merah, perbaiki `.github/workflows/ci.yml`.
+   Butuh login Cloudflare pemilik (bisa lewat `wrangler login` device/browser, atau `CLOUDFLARE_API_TOKEN`).
+3. ✅ CI hijau (workflow `CI`: test 3.9 di ubuntu-22.04, 3.11/3.13 di ubuntu-latest, + job `worker`
+   node --test). Jangan kembalikan 3.9 ke ubuntu-latest — di sana Python 3.9 tidak tersedia.
 
 ### P1 — minggu pertama (butuh repo publik)
 4. **GIF demo** di README (rekam `cuankit nik 3`; `asciinema` + `agg` → `demo.gif`), taruh
