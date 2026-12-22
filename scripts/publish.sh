@@ -32,7 +32,9 @@ gh label create "tests" --color 0e8a16 --description "Tes" 2>/dev/null || true
 gh label create "enhancement" --color a2eeef --description "Fitur atau perbaikan baru" 2>/dev/null || true
 gh label create "refactor" --color c5def5 --description "Rapikan kode tanpa ubah perilaku" 2>/dev/null || true
 gh label create "documentation" --color 0075ca --description "Dokumentasi" 2>/dev/null || true
-gh repo edit --enable-discussions --has-issues --has-wiki=false >/dev/null 2>&1 || true
+# 'gh repo edit' belum punya flag --enable-discussions di semua versi -> pakai API
+gh api -X PATCH "repos/$(gh repo view --json nameWithOwner -q .nameWithOwner)" \
+  -F has_discussions=true -F has_issues=true -F has_wiki=false >/dev/null 2>&1 || true
 
 issue() { # issue "<judul>" "<label1,label2>" "<body>"
   local title="$1" labels="$2" body="$3"
