@@ -3,7 +3,7 @@
 [![CI](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml/badge.svg)](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Generator & validator data Indonesia yang valid secara **struktur** — NIK, nomor HP, nama.
+Generator & validator data Indonesia yang valid secara **struktur**: NIK, nomor HP, nama.
 Jalan offline, nol dependensi, output siap tempel ke JSON / CSV / SQL.
 
 ![demo cuankit](docs/demo.gif)
@@ -11,7 +11,7 @@ Jalan offline, nol dependensi, output siap tempel ke JSON / CSV / SQL.
 ## Apa ini?
 
 Tool kecil buat bikin **data uji palsu yang formatnya benar**, khusus Indonesia. Satu perintah
-langsung keluar data siap pakai — nggak perlu isi manual atau ngasal.
+langsung keluar data siap pakai, nggak perlu isi manual atau ngasal.
 
 ```bash
 cuankit nik 3
@@ -37,7 +37,7 @@ VALID
 
 Setiap developer yang bikin aplikasi (data pelanggan, kasir, pendaftaran) butuh data uji
 untuk testing atau demo. Kalau diisi sendiri, datanya sering ngawur: NIK 16 digit dengan
-kode provinsi yang tidak ada, atau tanggal lahir 31 Februari — jadi validasi di kode susah
+kode provinsi yang tidak ada, atau tanggal lahir 31 Februari, jadi validasi di kode susah
 diuji. Library faker internasional juga ikut format Amerika, nomor teleponnya tidak diawali
 `08`.
 
@@ -47,7 +47,7 @@ cuankit menutup celah itu:
   di tengah (+40 kalau perempuan), 4 digit terakhir nomor urut.
 - **Bisa membaca NIK**: `cuankit validate nik <nilai>` mengembalikan VALID/TIDAK VALID
   beserta alasannya, dan `parse()` membongkar provinsi, tanggal lahir, serta jenis kelamin.
-- **Nomor HP** memakai prefix seluler yang lazim (0811–0899) dan panjang 10–13 digit.
+- **Nomor HP** memakai prefix seluler yang lazim (0811-0899) dan panjang 10-13 digit.
 - **Siap tempel**: output `lines`, `json`, `csv`, atau `sql` (`--seed` untuk hasil yang
   selalu sama).
 
@@ -61,7 +61,7 @@ Bukan pengganti pengecekan Dukcapil: ini validasi **struktur**, bukan status ter
   jadi provinsi, tanggal lahir, jenis kelamin.
 - **Format output** langsung dipakai: `lines`, `json`, `csv`, `sql`.
 - **Deterministik** dengan `--seed` → cocok untuk snapshot test dan CI.
-- **Nol dependensi** — satu file pip install, jalan di Python 3.9+.
+- **Nol dependensi**: satu file pip install, jalan di Python 3.9+.
 
 ## Install (development)
 
@@ -83,7 +83,7 @@ PYTHONPATH=src python -m cuankit nik 5
 | Perintah | Keterangan |
 |---|---|
 | `cuankit nik [n]` | NIK 16 digit. Opsi: `--province`, `--female`, `--male`, `--birth-year` |
-| `cuankit phone [n]` | Nomor HP `08xx`, 10–13 digit |
+| `cuankit phone [n]` | Nomor HP `08xx`, 10-13 digit |
 | `cuankit nama [n]` | Nama Indonesia acak |
 | `cuankit validate nik <val>` | Exit 0 = valid, 1 = tidak valid |
 | `cuankit validate phone <val>` | Sama, untuk nomor HP |
@@ -117,7 +117,7 @@ Baca `CONTRIBUTING.md`. Issues berlabel `good first issue` selalu tersedia.
 
 ## Hosted API
 
-Rencana endpoint publik: `https://cuankit.anakterubuk.web.id` — kodenya sudah ada di
+Rencana endpoint publik: `https://cuankit.anakterubuk.web.id`; kodenya sudah ada di
 `services/worker/` dan tesnya lulus, **belum di-deploy**. CLI dan library tetap gratis.
 
 ## Lisensi

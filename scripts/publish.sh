@@ -7,7 +7,7 @@ set -euo pipefail
 
 REPO_NAME="${REPO_NAME:-cuankit}"
 VISIBILITY="${VISIBILITY:-public}"
-DESC="Generator & validator data Indonesia (NIK, nomor HP, nama) — CLI, offline, nol dependensi."
+DESC="Generator & validator data Indonesia (NIK, nomor HP, nama) - CLI, offline, nol dependensi."
 LABEL_GFI="good first issue"
 
 die() { echo "ERROR: $*" >&2; exit 1; }

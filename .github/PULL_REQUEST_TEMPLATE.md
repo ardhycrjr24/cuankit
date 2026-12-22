@@ -8,7 +8,7 @@
 - [ ] Perbaikan bug
 - [ ] Dokumentasi
 - [ ] Tes
-- [ ] Aturan data referensi (provinsi/prefix HP) — **wajib sertakan tautan sumber**
+- [ ] Aturan data referensi (provinsi/prefix HP) - **wajib sertakan tautan sumber**
 
 ## Cara saya cek
 

@@ -29,4 +29,4 @@ echo "== endpoint ngawur harus 404"
 CODE=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/tidak-ada")
 [ "$CODE" = "404" ] && echo "OK: 404" || { echo "GAGAL: dapat $CODE"; exit 1; }
 
-echo "SEMUA CEK LULUS — $BASE"
+echo "SEMUA CEK LULUS - $BASE"

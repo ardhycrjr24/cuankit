@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bikin docs/demo.gif dari output CLI asli.
 
-Bukan dependensi runtime — hanya untuk maintainer yang mau membuat ulang GIF demo.
+Bukan dependensi runtime - hanya untuk maintainer yang mau membuat ulang GIF demo.
 Butuh Pillow (`pip install pillow`), font DejaVu Sans Mono.
 
     python scripts/make_demo_gif.py            # hasil: docs/demo.gif
@@ -69,7 +69,7 @@ def render(visible: list[tuple[str, str]], cursor: bool) -> Image.Image:
     d.line([0, 34, W, 34], fill=LINE)
     for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
         d.ellipse([14 + i * 22, 11, 26 + i * 22, 23], fill=c)
-    d.text((W / 2, 17), "cuankit — demo", font=FONT_SMALL, fill=GREY, anchor="mm")
+    d.text((W / 2, 17), "cuankit · demo", font=FONT_SMALL, fill=GREY, anchor="mm")
 
     y = 56
     for kind, text in visible:

@@ -1,4 +1,4 @@
-# Code of Conduct — cuankit
+# Code of Conduct - cuankit
 
 ## Janji kami
 

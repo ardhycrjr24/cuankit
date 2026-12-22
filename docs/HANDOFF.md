@@ -1,10 +1,10 @@
-# HANDOFF & RENCANA JANGKA PANJANG — cuankit
+# HANDOFF & RENCANA JANGKA PANJANG - cuankit
 
 Dokumen ini ditulis supaya Hermes / kontributor lain bisa mengambil alih proyek tanpa membaca
 riwayat chat. Isinya: kondisi sekarang, keputusan yang sudah diambil, langkah berikutnya, dan
 hal-hal yang berguna untuk jangka panjang (distribusi, monetisasi, kualitas, legal).
 
-Terakhir diperbarui: v0.1.0 — repo publik **https://github.com/ardhycrjr24/cuankit**
+Terakhir diperbarui: v0.1.0 - repo publik **https://github.com/ardhycrjr24/cuankit**
 (CI hijau, 8 issue, Discussions aktif, 0 star). Worker **belum** di-deploy.
 Kepemilikan: `ardhycrjr24` (akun utama, owner) + `ardhyxtvalor24` (collaborator admin, akun login `gh`).
 
@@ -14,7 +14,7 @@ Kepemilikan: `ardhycrjr24` (akun utama, owner) + `ardhyxtvalor24` (collaborator 
 
 CLI + library Python untuk membuat dan memvalidasi **data uji Indonesia** yang valid secara
 struktur: NIK, nomor HP, nama. Offline, nol dependensi, lisensi MIT.
-Ada juga API Cloudflare Worker (`services/worker/`) sebagai rencana layanan berbayar —
+Ada juga API Cloudflare Worker (`services/worker/`) sebagai rencana layanan berbayar -
 **belum di-deploy, belum ada yang membayar**.
 
 Cara pakai tercepat:
@@ -42,7 +42,7 @@ PYTHONPATH=src python -m cuankit validate nik 3212341708950001
 | `services/worker/wrangler.toml` | custom domain `cuankit.anakterubuk.web.id` |
 | `services/worker/scripts/smoke.sh` | cek pasca-deploy (6 pemeriksaan) |
 | `scripts/publish.sh` | `gh repo create` + push + label + 8 issue + Discussions (belum pernah dijalankan lawan GitHub) |
-| `docs/GOOD_FIRST_ISSUES.md` | 8 issue siap buka — isi sama dengan `publish.sh` |
+| `docs/GOOD_FIRST_ISSUES.md` | 8 issue siap buka - isi sama dengan `publish.sh` |
 | `docs/ROADMAP.md` | rencana fitur v0.2 → v0.4 |
 | `.github/workflows/ci.yml` | pytest di 3.9 / 3.11 / 3.13 + smoke CLI |
 
@@ -55,13 +55,13 @@ pip install -e ".[dev]" && pytest -q                     # cara CI
 bash -n scripts/publish.sh                               # cek sintaks
 ```
 
-## 3. Keputusan yang sudah diambil — jangan diubah tanpa alasan
+## 3. Keputusan yang sudah diambil - jangan diubah tanpa alasan
 
 | Keputusan | Alasan |
 |---|---|
 | Validasi NIK **struktural**, tanpa checksum | NIK memang tidak punya digit cek resmi; klaim "checksum NIK" yang beredar itu salah. |
 | NPWP **belum** diimplementasikan | Sumber komunitas soal digit ke-9 bertentangan (mod-11 vs Luhn). Lebih baik belum ada daripada salah. Sudah jadi issue riset. |
-| Kode provinsi 93–96 (Papua Selatan, Tengah, Pegunungan, Barat Daya) perlu diverifikasi | Belum dicocokkan ke dokumen Kemendagri. |
+| Kode provinsi 93-96 (Papua Selatan, Tengah, Pegunungan, Barat Daya) perlu diverifikasi | Belum dicocokkan ke dokumen Kemendagri. |
 | Prefix HP 4 digit **tanpa** klaim operator | Pemetaan prefix→operator berubah (merger); jangan tambah tabel operator tanpa sumber. |
 | `--seed` → RNG deterministik (Python `random.Random`, JS mulberry32) | Snapshot test & CI. Implementasi Python dan JS **tidak** menghasilkan urutan sama; yang wajib sama hanya aturan validitas. |
 | Logika Worker diporting ke JS | Tidak bisa memakai paket Python di edge. Harus dijaga sinkron; cek silang dilakukan manual (120 NIK + 120 HP JS lolos validator Python). |
@@ -84,21 +84,21 @@ bash -n scripts/publish.sh                               # cek sintaks
 
 ## 5. Langkah berikutnya (urut prioritas)
 
-### P0 — publikasi — **SELESAI sebagian** (2026-12-22)
-1. ✅ Repo publik: https://github.com/ardhycrjr24/cuankit — owner `ardhycrjr24` (transfer dari
+### P0 - publikasi - **SELESAI sebagian** (2026-12-22)
+1. ✅ Repo publik: https://github.com/ardhycrjr24/cuankit - owner `ardhycrjr24` (transfer dari
    `ardhyxtvalor24` selesai 2026-12-22, `ardhyxtvalor24` jadi collaborator admin). `gh` login
-   memakai `ardhyxtvalor24` (`/opt/data/.config/gh`, token expiring). Label, 8 issue (#1–#8),
+   memakai `ardhyxtvalor24` (`/opt/data/.config/gh`, token expiring). Label, 8 issue (#1-#8),
    Discussions aktif. `gh repo edit --enable-discussions` tidak ada di semua versi → pakai
    `gh api -X PATCH repos/... -F has_discussions=true` (sudah ada di `publish.sh`).
    Catatan CI: PR dari kontributor pertama (mis. PR #9 dari `dantebo3010`) butuh klik
-   **Approve and run workflows** oleh owner di tab Actions/PR — status `action_required`.
-2. ⬜ **Deploy API** — belum. `cd services/worker && npx wrangler login && npx wrangler deploy && ./scripts/smoke.sh`.
+   **Approve and run workflows** oleh owner di tab Actions/PR - status `action_required`.
+2. ⬜ **Deploy API** - belum. `cd services/worker && npx wrangler login && npx wrangler deploy && ./scripts/smoke.sh`.
    Selesai bila: `https://cuankit.anakterubuk.web.id/health` → `{"ok": true}` dan smoke lulus.
    Butuh login Cloudflare pemilik (bisa lewat `wrangler login` device/browser, atau `CLOUDFLARE_API_TOKEN`).
 3. ✅ CI hijau (workflow `CI`: test 3.9 di ubuntu-22.04, 3.11/3.13 di ubuntu-latest, + job `worker`
-   node --test). Jangan kembalikan 3.9 ke ubuntu-latest — di sana Python 3.9 tidak tersedia.
+   node --test). Jangan kembalikan 3.9 ke ubuntu-latest - di sana Python 3.9 tidak tersedia.
 
-### P1 — minggu pertama (butuh repo publik)
+### P1 - minggu pertama (butuh repo publik)
 4. ✅ **GIF demo** `docs/demo.gif` dibuat `scripts/make_demo_gif.py` (Pillow, output CLI asli;
    474 KB, 860×470). Terpasang di README tepat setelah paragraf pembuka.
 5. ⬜ **Rilis PyPI**: `pip install build`, `python -m build`, `twine upload dist/*`; tambah
@@ -108,20 +108,20 @@ bash -n scripts/publish.sh                               # cek sintaks
 8. Kontribusi nyata ke repo lain (validator/faker yang relevan) lalu sebut cuankit di diskusi
    yang relevan. Jangan spam.
 
-### P2 — bulan pertama
-9. `cuankit seed --table users --count 100` (roadmap v0.2) — fitur yang paling sering diminta.
-10. `cuankit address` (provinsi → kabupaten/kota → kecamatan → kode pos) — butuh dataset
+### P2 - bulan pertama
+9. `cuankit seed --table users --count 100` (roadmap v0.2) - fitur yang paling sering diminta.
+10. `cuankit address` (provinsi → kabupaten/kota → kecamatan → kode pos) - butuh dataset
     referensi; pilih yang lisensinya jelas, simpan atribusi.
 11. Rate limit per API key pakai KV (`count:<key>:<YYYY-MM-DD>`), kuota gratis harian, 429 bila
-    lewat. Belum ada billing — jangan janjikan "berbayar" sebelum ada cara membayar.
-12. ✅ **Tes paritas Python↔JS**: `tests/test_parity.py` (skip bila node tidak ada) — 100 NIK +
+    lewat. Belum ada billing - jangan janjikan "berbayar" sebelum ada cara membayar.
+12. ✅ **Tes paritas Python↔JS**: `tests/test_parity.py` (skip bila node tidak ada) - 100 NIK +
     100 HP dari JS divalidasi `check_nik`/`check_phone` Python, plus kasus batas ditolak dua
     bahasa. Total tes Python sekarang 21.
-13. Playground web statis (GitHub Pages) yang memanggil API `/v1/*` — dokumentasi + magnet star.
+13. Playground web statis (GitHub Pages) yang memanggil API `/v1/*` - dokumentasi + magnet star.
 
-### P3 — setelah ada pemakai
+### P3 - setelah ada pemakai
 14. NPWP 15/16 digit bila riset menemukan sumber kredibel; kalau tidak, tutup issue dengan alasan.
-15. `anonymize` (CSV asli → data palsu valid, struktur dipertahankan) — kandidat fitur Pro.
+15. `anonymize` (CSV asli → data palsu valid, struktur dipertahankan) - kandidat fitur Pro.
 16. Pantau request/hari, endpoint terpopuler, issue masuk. Rilis patch bulanan.
 17. Bila ada peminat API berbayar: cek syarat payment gateway & kewajiban pendaftaran sendiri
     (bukan nasihat hukum).
@@ -132,7 +132,7 @@ bash -n scripts/publish.sh                               # cek sintaks
 - Yang bekerja: GIF demo di README, README yang jelas dalam 30 detik pertama, rilis rutin,
   issue `good first issue` yang nyata, jawaban yang membantu di Discussions repo lain.
 - Yang tidak bekerja: star2star, spam awesome-list, repo kosong berharap viral.
-- Jangan beli star — bisa dianggap abuse dan membahayakan akun.
+- Jangan beli star - bisa dianggap abuse dan membahayakan akun.
 - 1 rilis kecil per minggu selama 2 bulan pertama lebih berpengaruh daripada 1 rilis besar.
 
 ### 6.2 Badge GitHub yang masih relevan (pemilik sudah punya YOLO + Pull Shark)
@@ -150,7 +150,7 @@ bash -n scripts/publish.sh                               # cek sintaks
 2. API gratis dengan kuota kecil per key (magnet integrasi).
 3. Setelah ada yang rutin lewat kuota: paket berbayar (per 100k request / bulanan).
 4. Pro: anonymizer, dataset besar, template domain (klinik, e-commerce).
-5. Jasa implementasi — margin terbesar di awal, tapi jangan sampai repo terkesan jualan.
+5. Jasa implementasi - margin terbesar di awal, tapi jangan sampai repo terkesan jualan.
 
 Uang di sini datang dari **tim yang butuh API**, bukan dari star. Jangan menambah fitur Pro
 sebelum ada bukti orang membutuhkannya.
@@ -164,7 +164,7 @@ sebelum ada bukti orang membutuhkannya.
 - Rilis SemVer: perubahan aturan validasi = minor; perubahan hasil generation = minor/patch.
 
 ### 6.5 Keamanan, privasi, legal
-- Semua data sintetis. **Jangan pernah** log `value` di `/v1/validate` — itu bisa berisi NIK asli.
+- Semua data sintetis. **Jangan pernah** log `value` di `/v1/validate` - itu bisa berisi NIK asli.
 - API key lewat `wrangler secret put CUANKIT_KEYS`; rotasi bila bocor; jangan pernah commit.
 - README/API docs sudah menyebut: validasi struktural, bukan cek Dukcapil.
 - Tambahkan peringatan singkat: jangan dipakai untuk mendaftar layanan nyata / penipuan identitas.
@@ -172,11 +172,11 @@ sebelum ada bukti orang membutuhkannya.
 - Nama "cuankit" belum dicek trademark-nya.
 
 ## 7. Hal yang tidak boleh diklaim
-- "Checksum NIK" — tidak ada.
-- "Tervalidasi Dukcapil" — hanya struktural.
-- "NPWP valid" — belum diimplementasikan.
-- "Kode provinsi 93–96 resmi" — belum diverifikasi.
-- "API sudah live" — belum di-deploy (cek `/health` dulu).
+- "Checksum NIK" - tidak ada.
+- "Tervalidasi Dukcapil" - hanya struktural.
+- "NPWP valid" - belum diimplementasikan.
+- "Kode provinsi 93-96 resmi" - belum diverifikasi.
+- "API sudah live" - belum di-deploy (cek `/health` dulu).
 
 ## 8. Memindahkan proyek ke Hermes / VPS lain
 
@@ -189,7 +189,7 @@ PYTHONPATH=src python -m unittest discover -s tests && (cd services/worker && no
 ```
 
 Kebutuhan: `git`, `python3` (>= 3.9), `node` (>= 20). Tidak ada dependensi lain.
-**Lebih disarankan**: push ke GitHub dulu, lalu VPS lain `git clone` dari GitHub — supaya dua
+**Lebih disarankan**: push ke GitHub dulu, lalu VPS lain `git clone` dari GitHub - supaya dua
 Hermes tidak punya riwayat berbeda yang nanti bentrok.
 
 Saat serah terima, sampaikan ke Hermes penerima: baca dokumen ini, `README.md`, `docs/ROADMAP.md`,

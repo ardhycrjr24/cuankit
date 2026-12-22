@@ -10,7 +10,7 @@ atau `bug`). Klik "New issue → Open a blank issue" kalau template belum muncul
 Tulis tes di `tests/test_cli.py` untuk `cuankit nama 2 --format sql`. Pastikan nama dengan
 karakter apostrof tetap di-escape benar (tambahkan tes karakter `'`).
 
-## 2. Verifikasi kode provinsi pemekaran Papua (93–96)
+## 2. Verifikasi kode provinsi pemekaran Papua (93-96)
 **Label:** good first issue, docs, needs-research
 `PROVINCE_CODES` di `src/cuankit/generators.py` memuat 93 Papua Selatan, 94 Papua Tengah,
 95 Papua Pegunungan, 96 Papua Barat Daya. Cek ke dokumen Kemendagri dan tambahkan tautan

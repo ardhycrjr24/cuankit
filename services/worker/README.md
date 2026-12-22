@@ -1,6 +1,6 @@
 # cuankit API (Cloudflare Worker)
 
-REST API tipis di atas logika `cuankit`. Jalan di Cloudflare Workers — **free tier 100.000
+REST API tipis di atas logika `cuankit`. Jalan di Cloudflare Workers - **free tier 100.000
 request/hari**, cukup untuk tahap awal. Tanpa database.
 
 ## Endpoint
@@ -50,7 +50,7 @@ npx wrangler deploy         # upload Worker + ikat custom domain
 ```
 
 `wrangler.toml` sudah mengikat `cuankit.anakterubuk.web.id` sebagai custom domain (zone
-`anakterubuk.web.id` ada di Cloudflare — NS `langston/joselyn.ns.cloudflare.com`). Syaratnya:
+`anakterubuk.web.id` ada di Cloudflare - NS `langston/joselyn.ns.cloudflare.com`). Syaratnya:
 zone itu harus berada di **akun Cloudflare yang sama** dengan Worker-nya; kalau beda akun,
 pindahkan dulu NS-nya atau pakai URL `cuankit-api.<subdomain-akun>.workers.dev`.
 Cloudflare otomatis membuat DNS record + sertifikat HTTPS-nya. Kalau belum mau pakai domain
@@ -75,7 +75,7 @@ Setelah itu request tanpa `x-api-key` yang benar dapat `401`. `/` dan `/health` 
 
 | Item | Biaya |
 |---|---|
-| Workers free tier | $0 — 100.000 req/hari |
+| Workers free tier | $0 - 100.000 req/hari |
 | Workers paid (bila lewat) | mulai $5/bulan |
 | Custom domain di zone sendiri | $0 |
 | Domain `anakterubuk.web.id` | sudah kamu miliki (perpanjang tiap tahun) |
