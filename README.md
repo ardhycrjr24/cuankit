@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  Landing page: <a href="https://docs.cuankit.anakterubuk.web.id"><strong>docs.cuankit.anakterubuk.web.id</strong></a>
+</p>
+
+<p align="center">
   <img src="docs/demo.gif" alt="demo cuankit" width="720">
 </p>
 
