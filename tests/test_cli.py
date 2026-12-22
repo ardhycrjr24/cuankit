@@ -4,6 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -33,6 +34,28 @@ class TestCli(unittest.TestCase):
     def test_sql_format(self):
         r = run("phone", "2", "--format", "sql", "--table", "users", "--column", "phone")
         self.assertIn("INSERT INTO users (phone) VALUES", r.stdout)
+
+    def test_nama_sql_format(self):
+        r = run("nama", "2", "--seed", "1", "--format", "sql", "--table", "users", "--column", "name")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        lines = r.stdout.strip().splitlines()
+        self.assertEqual(len(lines), 3)
+        self.assertEqual(lines[0], "INSERT INTO users (name) VALUES")
+        self.assertTrue(lines[1].startswith("('") and lines[1].endswith("'),"), lines[1])
+        self.assertTrue(lines[2].startswith("('") and lines[2].endswith("');"), lines[2])
+
+    def test_sql_format_escapes_apostrophe(self):
+        script = (
+            "from cuankit.formats import render_sql; "
+            "print(render_sql([\"O'Brien\"], 'users', 'name'))"
+        )
+        r = subprocess.run(
+            [sys.executable, "-c", script],
+            capture_output=True, text=True, cwd=ROOT,
+            env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"},
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("('O''Brien');", r.stdout)
 
     def test_csv_format(self):
         r = run("nama", "2", "--format", "csv")
