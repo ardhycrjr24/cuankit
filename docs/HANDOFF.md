@@ -27,7 +27,7 @@ PYTHONPATH=src python -m cuankit nik 2 --province 32 --female --format json
 PYTHONPATH=src python -m cuankit validate nik 3212341708950001
 ```
 
-Situs: **https://docs.cuankit.anakterubuk.web.id** (Cloudflare Pages, sumber `docs/index.html`; sementara juga tayang di https://ardhycrjr24.github.io/cuankit/).
+Situs: **https://docs.cuankit.anakterubuk.web.id** (GitHub Pages, sumber `docs/index.html` + `docs/CNAME`; juga tayang di https://ardhycrjr24.github.io/cuankit/).
 
 ## 2. Peta file
 
