@@ -29,6 +29,9 @@ echo ">> label + Discussions"
 gh label create "$LABEL_GFI" --color 7057ff --description "Cocok untuk kontributor pertama" 2>/dev/null || true
 gh label create "needs-research" --color fbca04 --description "Butuh sumber/tautan" 2>/dev/null || true
 gh label create "tests" --color 0e8a16 --description "Tes" 2>/dev/null || true
+gh label create "enhancement" --color a2eeef --description "Fitur atau perbaikan baru" 2>/dev/null || true
+gh label create "refactor" --color c5def5 --description "Rapikan kode tanpa ubah perilaku" 2>/dev/null || true
+gh label create "documentation" --color 0075ca --description "Dokumentasi" 2>/dev/null || true
 gh repo edit --enable-discussions --has-issues --has-wiki=false >/dev/null 2>&1 || true
 
 issue() { # issue "<judul>" "<label1,label2>" "<body>"
