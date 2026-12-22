@@ -99,12 +99,12 @@ bash -n scripts/publish.sh                               # cek sintaks
    node --test). Jangan kembalikan 3.9 ke ubuntu-latest — di sana Python 3.9 tidak tersedia.
 
 ### P1 — minggu pertama (butuh repo publik)
-4. **GIF demo** di README (rekam `cuankit nik 3`; `asciinema` + `agg` → `demo.gif`), taruh
-   tepat di bawah paragraf pembuka. Tanpa ini, peluang star jauh lebih kecil.
-5. **Rilis PyPI**: `pip install build`, `python -m build`, `twine upload dist/*`; tambah
-   `pip install cuankit` + badge di README. Naikkan versi bila ada perubahan.
-6. **CHANGELOG.md** + `git tag v0.1.0` + GitHub Release.
-7. **CODE_OF_CONDUCT.md** (Contributor Covenant) + `PULL_REQUEST_TEMPLATE.md`.
+4. ✅ **GIF demo** `docs/demo.gif` dibuat `scripts/make_demo_gif.py` (Pillow, output CLI asli;
+   474 KB, 860×470). Terpasang di README tepat setelah paragraf pembuka.
+5. ⬜ **Rilis PyPI**: `pip install build`, `python -m build`, `twine upload dist/*`; tambah
+   `pip install cuankit` + badge di README. Butuh akun/token PyPI pemilik.
+6. ✅ **CHANGELOG.md** + tag `v0.1.0` + GitHub Release (2026-12-22).
+7. ✅ **CODE_OF_CONDUCT.md** (Contributor Covenant 2.1) + `.github/PULL_REQUEST_TEMPLATE.md`.
 8. Kontribusi nyata ke repo lain (validator/faker yang relevan) lalu sebut cuankit di diskusi
    yang relevan. Jangan spam.
 
@@ -114,8 +114,9 @@ bash -n scripts/publish.sh                               # cek sintaks
     referensi; pilih yang lisensinya jelas, simpan atribusi.
 11. Rate limit per API key pakai KV (`count:<key>:<YYYY-MM-DD>`), kuota gratis harian, 429 bila
     lewat. Belum ada billing — jangan janjikan "berbayar" sebelum ada cara membayar.
-12. **Tes paritas Python↔JS** (mis. `tests/test_parity.py` memanggil node, hasilnya divalidasi
-    di Python) supaya sinkronitas tidak bergantung ingatan.
+12. ✅ **Tes paritas Python↔JS**: `tests/test_parity.py` (skip bila node tidak ada) — 100 NIK +
+    100 HP dari JS divalidasi `check_nik`/`check_phone` Python, plus kasus batas ditolak dua
+    bahasa. Total tes Python sekarang 21.
 13. Playground web statis (GitHub Pages) yang memanggil API `/v1/*` — dokumentasi + magnet star.
 
 ### P3 — setelah ada pemakai
