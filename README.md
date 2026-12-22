@@ -103,7 +103,8 @@ Opsi umum: `--format lines|json|csv|sql`, `--seed N`, `--column`, `--table`.
 - [ ] Anonymizer: samarkan data asli jadi data palsu valid
 - [ ] Playground web statis
 
-Lihat `docs/ROADMAP.md` dan `docs/GOOD_FIRST_ISSUES.md`.
+Lihat `docs/ROADMAP.md` dan `docs/GOOD_FIRST_ISSUES.md`. Rencana jangka panjang & catatan
+serah terima: `docs/HANDOFF.md`.
 
 ## Kontribusi
 
