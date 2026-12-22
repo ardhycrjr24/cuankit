@@ -1,14 +1,20 @@
-# cuankit
+<h1 align="center">cuankit</h1>
 
-[![CI](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml/badge.svg)](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue.svg)](#install-development)
-[![Security Policy](https://img.shields.io/badge/security-policy-green.svg)](SECURITY.md)
+<p align="center">
+  <a href="https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml"><img src="https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="#install-development"><img src="https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue.svg" alt="Python 3.9 | 3.11 | 3.13"></a>
+  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-policy-green.svg" alt="Security Policy"></a>
+</p>
 
-Generator & validator data Indonesia yang valid secara **struktur**: NIK, nomor HP, nama.
-Jalan offline, nol dependensi, output siap tempel ke JSON / CSV / SQL.
+<p align="center">
+  Generator &amp; validator data Indonesia yang valid secara <strong>struktur</strong>: NIK, nomor HP, nama.<br>
+  Jalan offline, nol dependensi, output siap tempel ke JSON / CSV / SQL.
+</p>
 
-![demo cuankit](docs/demo.gif)
+<p align="center">
+  <img src="docs/demo.gif" alt="demo cuankit" width="720">
+</p>
 
 ## Apa ini?
 
@@ -68,7 +74,7 @@ Bukan pengganti pengecekan Dukcapil: ini validasi **struktur**, bukan status ter
 ## Install (development)
 
 ```bash
-git clone https://github.com/<username>/cuankit
+git clone https://github.com/ardhycrjr24/cuankit
 cd cuankit
 python -m pip install -e ".[dev]"
 pytest -q
