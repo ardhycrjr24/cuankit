@@ -56,6 +56,28 @@ pindahkan dulu NS-nya atau pakai URL `cuankit-api.<subdomain-akun>.workers.dev`.
 Cloudflare otomatis membuat DNS record + sertifikat HTTPS-nya. Kalau belum mau pakai domain
 kustom, hapus blok `routes`.
 
+## Deploy lewat GitHub Actions (tanpa `wrangler login`)
+
+Workflow `.github/workflows/deploy-worker.yml` sudah disiapkan: tiap push yang menyentuh
+`services/worker/**` (atau tombol **Run workflow** manual) ia menjalankan tes Worker lalu
+`wrangler deploy` memakai secret repo. Sebelum secret diisi, langkah deploy dilewati dan CI
+tetap hijau.
+
+1. Cloudflare dashboard -> **My Profile -> API Tokens -> Create Token** -> pilih template
+   **Edit Cloudflare Workers** (atau custom: *Account - Workers Scripts: Edit*, *Zone - Workers
+   Routes: Edit*, *Account Settings: Read*). Copy token-nya.
+2. Ambil **Account ID**: halaman **Workers & Pages** (sidebar kiri) atau URL dashboard
+   `dash.cloudflare.com/<account-id>/...`.
+3. Di repo GitHub: **Settings -> Secrets and variables -> Actions -> New repository secret**:
+   - `CLOUDFLARE_API_TOKEN` = token dari langkah 1
+   - `CLOUDFLARE_ACCOUNT_ID` = account id dari langkah 2
+4. Push apa saja di `services/worker/` (atau tab **Actions -> Deploy Worker -> Run workflow**).
+5. Cek: `curl https://cuankit.anakterubuk.web.id/health` lalu `./scripts/smoke.sh`.
+
+Alternatif tanpa Actions: dashboard Cloudflare **Workers & Pages -> Create -> Import a
+repository**, pilih repo ini, root directory `services/worker`, build command kosong, deploy
+command `npx wrangler deploy`.
+
 ## Mengunci dengan API key
 
 ```bash

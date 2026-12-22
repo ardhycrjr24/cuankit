@@ -1,0 +1,40 @@
+name: Deploy Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/worker/**"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Test Worker
+        run: node --test test/
+        working-directory: services/worker
+
+      - name: Deploy ke Cloudflare Workers
+        # Dilewati kalau secret belum diisi, jadi CI tetap hijau sebelum setup selesai.
+        if: ${{ env.CF_API_TOKEN != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ env.CF_API_TOKEN }}
+          accountId: ${{ env.CF_ACCOUNT_ID }}
+          workingDirectory: services/worker
+          command: deploy
+
+      - name: Catatan bila secret belum ada
+        if: ${{ env.CF_API_TOKEN == '' }}
+        run: |
+          echo "::warning::Deploy Worker dilewati: isi secrets CLOUDFLARE_API_TOKEN dan CLOUDFLARE_ACCOUNT_ID di Settings -> Secrets and variables -> Actions."
