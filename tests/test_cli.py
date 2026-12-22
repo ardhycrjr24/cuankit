@@ -41,13 +41,13 @@ class TestCli(unittest.TestCase):
         lines = r.stdout.strip().splitlines()
         self.assertEqual(len(lines), 3)
         self.assertEqual(lines[0], "INSERT INTO users (name) VALUES")
-        self.assertTrue(lines[1].startswith("('") and lines[1].endswith("'),"), lines[1])
-        self.assertTrue(lines[2].startswith("('") and lines[2].endswith("');"), lines[2])
+        self.assertTrue(lines[1].startswith("  ('") and lines[1].endswith("'),"), lines[1])
+        self.assertTrue(lines[2].startswith("  ('") and lines[2].endswith("');"), lines[2])
 
     def test_sql_format_escapes_apostrophe(self):
         script = (
-            "from cuankit.formats import render_sql; "
-            "print(render_sql([\"O'Brien\"], 'users', 'name'))"
+            "from cuankit.formats import render; "
+            "print(render([\"O'Brien\"], 'sql', 'name', 'users'))"
         )
         r = subprocess.run(
             [sys.executable, "-c", script],
@@ -55,7 +55,7 @@ class TestCli(unittest.TestCase):
             env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"},
         )
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("('O''Brien');", r.stdout)
+        self.assertIn("  ('O''Brien');", r.stdout)
 
     def test_csv_format(self):
         r = run("nama", "2", "--format", "csv")
@@ -77,4 +77,3 @@ class TestCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
