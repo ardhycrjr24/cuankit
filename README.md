@@ -126,4 +126,6 @@ Baca `CONTRIBUTING.md`. Issues berlabel `good first issue` selalu tersedia.
 
 ## Lisensi
 
-MIT © kontributor cuankit
+MIT © 2026 Anak Terubuk Dev, kontributor cuankit
+
+Lihat [LICENSE](LICENSE) untuk detail lengkap.
