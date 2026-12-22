@@ -23,5 +23,4 @@
 - [ ] Action GitHub untuk seed database di CI
 
 ## Ide setelahnya
-- Hosted API `api.cuankit.dev` (berbayar, core tetap gratis) 
 - Template dataset: warung, e-commerce, klinik

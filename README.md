@@ -115,11 +115,6 @@ serah terima: `docs/HANDOFF.md`.
 
 Baca `CONTRIBUTING.md`. Issues berlabel `good first issue` selalu tersedia.
 
-## Hosted API
-
-Rencana endpoint publik: `https://cuankit.anakterubuk.web.id`; kodenya sudah ada di
-`services/worker/` dan tesnya lulus, **belum di-deploy**. CLI dan library tetap gratis.
-
 ## Lisensi
 
 MIT © kontributor cuankit
