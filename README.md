@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml/badge.svg)](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue.svg)](#install-development)
+[![Security Policy](https://img.shields.io/badge/security-policy-green.svg)](SECURITY.md)
 
 Generator & validator data Indonesia yang valid secara **struktur**: NIK, nomor HP, nama.
 Jalan offline, nol dependensi, output siap tempel ke JSON / CSV / SQL.
@@ -110,6 +112,13 @@ Opsi umum: `--format lines|json|csv|sql`, `--seed N`, `--column`, `--table`.
 
 Lihat `docs/ROADMAP.md` dan `docs/GOOD_FIRST_ISSUES.md`. Rencana jangka panjang & catatan
 serah terima: `docs/HANDOFF.md`.
+
+## Keamanan & privasi
+
+- Semua data yang dihasilkan bersifat sintetis; tidak ada telemetri.
+- Validasi bersifat struktural, bukan pengecekan ke Dukcapil. Jangan pakai hasilnya untuk
+  mendaftar layanan nyata.
+- Laporkan celah lewat [SECURITY.md](SECURITY.md); jangan menempel data pribadi asli di issue.
 
 ## Kontribusi
 

@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [Unreleased]
+
+### Kerapian repo
+- `SECURITY.md`, `.editorconfig`, Dependabot (Actions, pip, npm Worker)
+- `py.typed` (penanda tipe), metadata `pyproject.toml` lengkap (authors, urls, classifiers)
+- Ruff (check + format) dijalankan di CI; 0 peringatan
+- README: badge Python versions dan Security Policy, bagian Keamanan & privasi
+
 ## [0.1.0] - 2026-12-22
 
 Rilis pertama.

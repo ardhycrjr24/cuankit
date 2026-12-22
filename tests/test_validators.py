@@ -58,8 +58,8 @@ class TestPhone(unittest.TestCase):
         self.assertEqual(check_phone("0812-3456-7890"), [])
 
     def test_phone_invalid(self):
-        self.assertTrue(check_phone("0812345"))                 # terlalu pendek
-        self.assertTrue(check_phone("0712345678"))              # bukan seluler
+        self.assertTrue(check_phone("0812345"))  # terlalu pendek
+        self.assertTrue(check_phone("0712345678"))  # bukan seluler
         self.assertTrue(any("prefix" in e for e in check_phone("084112345678")))  # prefix tak dikenal
 
 

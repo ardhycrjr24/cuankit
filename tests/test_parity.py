@@ -3,6 +3,7 @@
 Butuh `node`; kalau tidak ada, tes di-skip. Yang diuji: NIK dan nomor HP yang dibuat oleh
 generator JS harus lolos validator Python.
 """
+
 from __future__ import annotations
 
 import json
@@ -32,7 +33,10 @@ class TestParity(unittest.TestCase):
     def setUpClass(cls):
         r = subprocess.run(
             [NODE, "--input-type=module", "-e", SCRIPT],
-            capture_output=True, text=True, cwd=WORKER, timeout=60,
+            capture_output=True,
+            text=True,
+            cwd=WORKER,
+            timeout=60,
         )
         if r.returncode != 0:
             raise AssertionError(f"node gagal: {r.stderr[-500:]}")
@@ -60,7 +64,13 @@ class TestParity(unittest.TestCase):
             'console.log(JSON.stringify([checkNik("9912341708950001").length > 0,'
             ' checkNik("3212343102950001").length > 0]));'
         )
-        r = subprocess.run([NODE, "--input-type=module", "-e", script], capture_output=True, text=True, cwd=WORKER, timeout=60)
+        r = subprocess.run(
+            [NODE, "--input-type=module", "-e", script],
+            capture_output=True,
+            text=True,
+            cwd=WORKER,
+            timeout=60,
+        )
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), [True, True])
 

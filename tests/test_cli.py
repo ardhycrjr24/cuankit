@@ -4,14 +4,15 @@ import sys
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         [sys.executable, "-m", "cuankit", *args],
-        capture_output=True, text=True, cwd=ROOT,
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
         env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"},
     )
 
@@ -45,13 +46,12 @@ class TestCli(unittest.TestCase):
         self.assertTrue(lines[2].startswith("  ('") and lines[2].endswith("');"), lines[2])
 
     def test_sql_format_escapes_apostrophe(self):
-        script = (
-            "from cuankit.formats import render; "
-            "print(render([\"O'Brien\"], 'sql', 'name', 'users'))"
-        )
+        script = "from cuankit.formats import render; print(render([\"O'Brien\"], 'sql', 'name', 'users'))"
         r = subprocess.run(
             [sys.executable, "-c", script],
-            capture_output=True, text=True, cwd=ROOT,
+            capture_output=True,
+            text=True,
+            cwd=ROOT,
             env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"},
         )
         self.assertEqual(r.returncode, 0, r.stderr)

@@ -8,7 +8,7 @@ bisa selesai dalam sekali duduk.
 1. Cari issue berlabel `good first issue` (lihat `docs/GOOD_FIRST_ISSUES.md`).
 2. Komentari issue-nya bilang kamu ambil ("saya ambil ya"), biar tidak dobel.
 3. Buat branch: `git checkout -b feat/nama-fitur`.
-4. Tulis kode + tes, lalu jalankan `pytest -q`.
+4. Tulis kode + tes, lalu jalankan `pytest -q` dan `ruff check src tests scripts` (plus `ruff format --check`).
 5. Buka Pull Request dan tautkan issue-nya (`Fixes #12`).
 6. Bila belum punya akses merge, minta review di issue.
 
@@ -18,7 +18,8 @@ bisa selesai dalam sekali duduk.
 - Semua generator baru wajib punya validator di `validators.py` dan tes di `tests/`.
 - Nilai acak harus menerima `rng=` dan CLI wajib mendukung `--seed`.
 - Jangan sertakan data pribadi asli siapa pun. Semua data harus sintetis.
-- Format: `python -m compileall src` minimal, baris <= 110 karakter.
+- Format: baris <= 110 karakter; jalankan `ruff format src tests scripts` sebelum commit.
+- Worker JS (`services/worker/`) memakai 2 spasi; tes dengan `node --test test/`.
 
 ## Melaporkan bug
 

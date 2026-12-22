@@ -6,6 +6,7 @@ Butuh Pillow (`pip install pillow`), font DejaVu Sans Mono.
 
     python scripts/make_demo_gif.py            # hasil: docs/demo.gif
 """
+
 from __future__ import annotations
 
 import subprocess
@@ -42,7 +43,9 @@ def sh(args: list[str]) -> str:
     """Jalankan CLI asli supaya isi GIF benar-benar output program, bukan gambar tangan."""
     r = subprocess.run(
         [sys.executable, "-m", "cuankit", *args],
-        capture_output=True, text=True, cwd=ROOT,
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
         env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"},
     )
     return r.stdout.rstrip("\n")
@@ -57,7 +60,12 @@ def build_lines() -> list[tuple[str, str]]:
         ("ok", sh(["validate", "nik", nik]).splitlines()[0]),
         ("dim", sh(["validate", "nik", nik]).splitlines()[1]),
         ("cmd", "cuankit phone 2 --format sql --table users --column phone --seed 3"),
-        *[("out", x) for x in sh(["phone", "2", "--format", "sql", "--table", "users", "--column", "phone", "--seed", "3"]).splitlines()],
+        *[
+            ("out", x)
+            for x in sh(
+                ["phone", "2", "--format", "sql", "--table", "users", "--column", "phone", "--seed", "3"]
+            ).splitlines()
+        ],
     ]
 
 
@@ -120,8 +128,13 @@ def main() -> None:
     pal = frames[-1].quantize(colors=32, method=Image.MEDIANCUT, dither=Image.NONE)
     qframes = [f.quantize(palette=pal, dither=Image.NONE) for f in frames]
     qframes[0].save(
-        OUT, save_all=True, append_images=qframes[1:], duration=durations,
-        loop=0, optimize=True, disposal=2,
+        OUT,
+        save_all=True,
+        append_images=qframes[1:],
+        duration=durations,
+        loop=0,
+        optimize=True,
+        disposal=2,
     )
     print(f"ditulis: {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB, {len(frames)} frame)")
 

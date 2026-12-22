@@ -1,4 +1,5 @@
 """CLI cuankit."""
+
 from __future__ import annotations
 
 import argparse
@@ -83,7 +84,9 @@ def build_parser() -> argparse.ArgumentParser:
             for e in errs:
                 print(f"  - {e}")
             if info:
-                print(f"  provinsi: {info['provinsi']} | lahir: {info['tanggal_lahir']} | {info['jenis_kelamin']}")
+                print(
+                    f"  provinsi: {info['provinsi']} | lahir: {info['tanggal_lahir']} | {info['jenis_kelamin']}"
+                )
         return 0 if not errs else 1
 
     sp.set_defaults(func=_validate)

@@ -1,8 +1,8 @@
 """Validator struktur untuk data Indonesia. Mengembalikan daftar masalah (kosong = valid)."""
+
 from __future__ import annotations
 
 import calendar
-from typing import Optional
 
 from .generators import MOBILE_PREFIXES, PROVINCE_CODES
 
@@ -63,7 +63,7 @@ def is_valid_phone(phone: str) -> bool:
     return not check_phone(phone)
 
 
-def parse(nik: str) -> Optional[dict]:
+def parse(nik: str) -> dict | None:
     """Bongkar NIK jadi komponennya. None bila struktur tidak valid."""
     if check_nik(nik):
         return None
