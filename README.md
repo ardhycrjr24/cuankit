@@ -1,6 +1,6 @@
 # cuankit
 
-[![CI](https://github.com/ardhyxtvalor24/cuankit/actions/workflows/ci.yml/badge.svg)](https://github.com/ardhyxtvalor24/cuankit/actions/workflows/ci.yml)
+[![CI](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml/badge.svg)](https://github.com/ardhycrjr24/cuankit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Generator & validator data Indonesia yang valid secara **struktur** — NIK, nomor HP, nama.

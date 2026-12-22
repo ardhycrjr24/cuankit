@@ -4,8 +4,9 @@ Dokumen ini ditulis supaya Hermes / kontributor lain bisa mengambil alih proyek 
 riwayat chat. Isinya: kondisi sekarang, keputusan yang sudah diambil, langkah berikutnya, dan
 hal-hal yang berguna untuk jangka panjang (distribusi, monetisasi, kualitas, legal).
 
-Terakhir diperbarui: v0.1.0 — repo publik **https://github.com/ardhyxtvalor24/cuankit**
+Terakhir diperbarui: v0.1.0 — repo publik **https://github.com/ardhycrjr24/cuankit**
 (CI hijau, 8 issue, Discussions aktif, 0 star). Worker **belum** di-deploy.
+Kepemilikan: `ardhycrjr24` (akun utama, owner) + `ardhyxtvalor24` (collaborator admin, akun login `gh`).
 
 ---
 
@@ -84,10 +85,13 @@ bash -n scripts/publish.sh                               # cek sintaks
 ## 5. Langkah berikutnya (urut prioritas)
 
 ### P0 — publikasi — **SELESAI sebagian** (2026-12-22)
-1. ✅ Repo publik: https://github.com/ardhyxtvalor24/cuankit — akun `ardhyxtvalor24`, `gh` login
-   tersimpan di `/opt/data/.config/gh` (token expiring). Label, 8 issue (#1–#8), Discussions aktif.
-   Catatan: `gh repo edit --enable-discussions` tidak ada di semua versi → pakai
+1. ✅ Repo publik: https://github.com/ardhycrjr24/cuankit — owner `ardhycrjr24` (transfer dari
+   `ardhyxtvalor24` selesai 2026-12-22, `ardhyxtvalor24` jadi collaborator admin). `gh` login
+   memakai `ardhyxtvalor24` (`/opt/data/.config/gh`, token expiring). Label, 8 issue (#1–#8),
+   Discussions aktif. `gh repo edit --enable-discussions` tidak ada di semua versi → pakai
    `gh api -X PATCH repos/... -F has_discussions=true` (sudah ada di `publish.sh`).
+   Catatan CI: PR dari kontributor pertama (mis. PR #9 dari `dantebo3010`) butuh klik
+   **Approve and run workflows** oleh owner di tab Actions/PR — status `action_required`.
 2. ⬜ **Deploy API** — belum. `cd services/worker && npx wrangler login && npx wrangler deploy && ./scripts/smoke.sh`.
    Selesai bila: `https://cuankit.anakterubuk.web.id/health` → `{"ok": true}` dan smoke lulus.
    Butuh login Cloudflare pemilik (bisa lewat `wrangler login` device/browser, atau `CLOUDFLARE_API_TOKEN`).
