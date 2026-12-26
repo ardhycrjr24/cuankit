@@ -24,6 +24,7 @@ COMMON = dict(
 def _add_common(p: argparse.ArgumentParser) -> None:
     for _, (flags, kw) in COMMON.items():
         p.add_argument(flags, **kw)
+    p.add_argument("--count", type=int, default=None, help="alias jumlah data, sama seperti [n]")
 
 
 def _run_gen(args, kind: str) -> int:
@@ -40,7 +41,7 @@ def _run_gen(args, kind: str) -> int:
             kw["female"] = False
         if args.birth_year:
             kw["birth_date"] = date(args.birth_year, 1, 1)
-    vals = generate(kind, n=args.n, seed=args.seed, **kw)
+    vals = generate(kind, n=args.count if args.count is not None else args.n, seed=args.seed, **kw)
     print(render(vals, fmt=args.format, column=args.column, table=args.table))
     return 0
 
