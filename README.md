@@ -28,6 +28,7 @@ langsung keluar data siap pakai, nggak perlu isi manual atau ngasal.
 
 ```bash
 cuankit nik 3
+cuankit nik --count 5
 cuankit nik 2 --province 32 --female --format json
 cuankit phone 2 --format sql --table users --column phone
 cuankit validate nik 1960834902867365
@@ -102,7 +103,7 @@ PYTHONPATH=src python -m cuankit nik 5
 | `cuankit validate phone <val>` | Sama, untuk nomor HP |
 | `cuankit provinces` | Daftar kode provinsi |
 
-Opsi umum: `--format lines|json|csv|sql`, `--seed N`, `--column`, `--table`.
+Opsi umum: `--count N` (alias jumlah `[n]`), `--format lines|json|csv|sql`, `--seed N`, `--column`, `--table`.
 
 ## Batasan (jujur)
 

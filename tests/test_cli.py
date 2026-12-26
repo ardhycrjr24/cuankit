@@ -25,6 +25,11 @@ class TestCli(unittest.TestCase):
         self.assertEqual(len(lines), 3)
         self.assertTrue(all(len(x) == 16 and x.isdigit() for x in lines))
 
+    def test_count_alias(self):
+        r = run("nik", "--count", "5")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 5)
+
     def test_json_format_deterministic_seed(self):
         a = run("nik", "2", "--seed", "1", "--format", "json")
         b = run("nik", "2", "--seed", "1", "--format", "json")
